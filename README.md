@@ -33,3 +33,7 @@ npm run preview   # preview the built production site locally
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/ci.yml` (`npm run verify`) and never publishes. To go live, run `.github/workflows/deploy.yml` by hand (Actions > Deploy to Hostinger > Run workflow, branch `main`): it runs `npm run verify` and syncs `dist/` to Hostinger over SSH. See [docs/hosting-setup.md](docs/hosting-setup.md) for initial secret setup.
+
+## Related
+
+Built and hosted by [telbin.dev](https://telbin.dev) ([source](https://github.com/Shiaulis/Website-telbin.dev)), on the same Astro and Hostinger setup. Shared rules for all telbin.dev projects (git workflow, agent setup, web stack) live in [telbin-home](https://github.com/Shiaulis/telbin-home), a private repo.
