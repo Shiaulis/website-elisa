@@ -577,6 +577,15 @@ a:hover {
 	margin: 0;
 }
 
+.footer-credit {
+	margin-block: var(--space-xs) 0;
+	font-size: 0.85rem;
+}
+
+.footer-credit a {
+	color: inherit;
+}
+
 /* Narrow, centred column for text-only pages */
 main:not(:has(.hero-split, .pub-list)) {
 	max-inline-size: var(--measure-text);
