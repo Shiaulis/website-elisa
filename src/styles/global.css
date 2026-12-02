@@ -586,6 +586,17 @@ a:hover {
 	color: inherit;
 }
 
+.footer-heart {
+	inline-size: 1.1em;
+	block-size: 1.1em;
+	vertical-align: -0.2em;
+	fill: #2b8cc9;
+
+	@media (prefers-color-scheme: dark) {
+		fill: #9dd7ff;
+	}
+}
+
 /* Narrow, centred column for text-only pages */
 main:not(:has(.hero-split, .pub-list)) {
 	max-inline-size: var(--measure-text);
