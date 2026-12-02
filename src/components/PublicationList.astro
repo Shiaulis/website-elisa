@@ -1,63 +1,273 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { publicationCategoryById, publicationCategories, type PublicationCategoryId } from '../data/publications';
+import {
+	getPublicationsUrl,
+	publicationCategories,
+	publicationCategoryById,
+	publicationLanguageById,
+	publicationLanguages,
+	type PublicationCategoryId,
+	type PublicationLanguageId,
+} from '../data/publications';
 import { formatDate } from '../utils/date';
 
 interface Props {
 	posts: CollectionEntry<'publications'>[];
 	activeCategory?: PublicationCategoryId;
-	counts: Record<'all' | PublicationCategoryId, number>;
+	activeLanguage?: PublicationLanguageId;
+	categoryCounts: Record<'all' | PublicationCategoryId, number>;
+	languageCounts: Record<'all' | PublicationLanguageId, number>;
 }
 
-const { posts, activeCategory, counts } = Astro.props;
+const { posts, activeCategory, activeLanguage, categoryCounts, languageCounts } = Astro.props;
+
+const TAG_LABELS: Record<string, string> = {
+	'anname-au': 'Anname au!',
+	'childrens-book': "Children's book",
+	'crisis-preparedness': 'Crisis preparedness',
+	'crisis-response': 'Crisis response',
+	'cyber-hygiene': 'Cyber hygiene',
+	'err': 'ERR',
+	'international-cooperation': 'International cooperation',
+	'kaitse-kodu': 'Kaitse Kodu!',
+	'naiskodukaitse': 'Naiskodukaitse',
+	'national-defence': 'National defence',
+	'ole-valmis': 'Ole valmis!',
+	'press-release': 'Press release',
+	'safety-camp': 'Safety camp',
+	'song-festival': 'Song Festival',
+	'ukraine-support': 'Ukraine support',
+};
+
+function formatTagLabel(tag: string): string {
+	if (TAG_LABELS[tag]) return TAG_LABELS[tag];
+	return tag
+		.split('-')
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join(' ');
+}
+
+const tagCounts = new Map<string, number>();
+const yearSet = new Set<string>();
+for (const post of posts) {
+	yearSet.add(String(post.data.pubDate.getUTCFullYear()));
+	for (const tag of post.data.tags ?? []) {
+		tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+	}
+}
+
+const topics = Array.from(tagCounts.entries())
+	.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+	.map(([id, count]) => ({ id, label: `${formatTagLabel(id)} (${count})` }));
+
+const years = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+const showFilters = posts.length > 1;
 ---
 
-<nav class="category-tabs" aria-label="Publication categories">
-	<a href="/publications/" aria-current={!activeCategory ? 'page' : undefined}>
-		All ({counts.all})
-	</a>
-	{publicationCategories.map((cat) => (
-		<a href={cat.href} aria-current={activeCategory === cat.id ? 'page' : undefined}>
-			{cat.shortLabel} ({counts[cat.id]})
+<div class="filter-groups">
+	<nav class="category-tabs" aria-label="Filter by category">
+		<a
+			href={getPublicationsUrl(undefined, activeLanguage)}
+			aria-current={!activeCategory ? 'page' : undefined}
+		>
+			All ({categoryCounts.all})
 		</a>
-	))}
-</nav>
+		{publicationCategories.map((cat) => (
+			<a
+				href={getPublicationsUrl(cat.id, activeLanguage)}
+				aria-current={activeCategory === cat.id ? 'page' : undefined}
+			>
+				{cat.shortLabel} ({categoryCounts[cat.id]})
+			</a>
+		))}
+	</nav>
+
+	<nav class="category-tabs language-tabs" aria-label="Filter by language">
+		<a
+			href={getPublicationsUrl(activeCategory, undefined)}
+			aria-current={!activeLanguage ? 'page' : undefined}
+		>
+			All languages ({languageCounts.all})
+		</a>
+		{publicationLanguages.map((lang) => (
+			<a
+				href={getPublicationsUrl(activeCategory, lang.id)}
+				aria-current={activeLanguage === lang.id ? 'page' : undefined}
+			>
+				{lang.label} ({languageCounts[lang.id]})
+			</a>
+		))}
+	</nav>
+</div>
+
+{showFilters && (
+	<form class="pub-filters" role="search" aria-label="Search and filter publications">
+		<div class="pub-filter-field pub-filter-search">
+			<label for="pub-search">Search</label>
+			<input
+				id="pub-search"
+				name="q"
+				type="search"
+				placeholder="Keyword, title, publisher…"
+				autocomplete="off"
+			/>
+		</div>
+
+		{topics.length > 1 && (
+			<div class="pub-filter-field">
+				<label for="pub-topic">Topic</label>
+				<select id="pub-topic" name="topic">
+					<option value="">All topics</option>
+					{topics.map((t) => (
+						<option value={t.id}>{t.label}</option>
+					))}
+				</select>
+			</div>
+		)}
+
+		{years.length > 1 && (
+			<div class="pub-filter-field">
+				<label for="pub-year">Year</label>
+				<select id="pub-year" name="year">
+					<option value="">All years</option>
+					{years.map((year) => (
+						<option value={year}>{year}</option>
+					))}
+				</select>
+			</div>
+		)}
+
+		<button type="reset" class="filter-reset" hidden>Clear</button>
+	</form>
+)}
+
+{showFilters && (
+	<p class="meta pub-filter-status" aria-live="polite" hidden></p>
+)}
 
 {posts.length === 0 ? (
-	<p class="meta">No publications in this category yet.</p>
+	<p class="meta">No publications match this combination yet.</p>
 ) : (
-	<ul class="pub-list">
-		{posts.map((post) => {
-			const category = publicationCategoryById[post.data.category];
-			return (
-				<li class="pub-item">
-					{post.data.cover && (
-						<a class="pub-thumb-link" href={`/publications/${post.id}/`} tabindex="-1" aria-hidden="true">
-							<Image
-								class="pub-thumb"
-								src={post.data.cover}
-								alt={post.data.coverAlt ?? post.data.title}
-								width={240}
-							/>
-						</a>
-					)}
-					<div class="pub-item-body">
-						<p class="meta">
-							<a href={category.href}>{category.shortLabel}</a>
-							{' · '}
-							<span>{post.data.publisher}</span>
-							{' · '}
-							<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-							{post.data.language === 'et' ? ' · Eesti keeles' : ' · English'}
-						</p>
-						<a class="post-title" href={`/publications/${post.id}/`}>
-							{post.data.title}{post.data.draft ? ' (Draft)' : ''}
-						</a>
-						<p>{post.data.description}</p>
-					</div>
-				</li>
-			);
-		})}
-	</ul>
+	<>
+		<ul class="pub-list" data-pub-list>
+			{posts.map((post) => {
+				const category = publicationCategoryById[post.data.category];
+				const language = publicationLanguageById[post.data.language];
+				const year = String(post.data.pubDate.getUTCFullYear());
+				const tags = post.data.tags ?? [];
+				const searchText = [
+					post.data.title,
+					post.data.description,
+					post.data.publisher,
+					post.data.role,
+					category.label,
+					language.label,
+					year,
+					...tags.map(formatTagLabel),
+				]
+					.join(' ')
+					.toLowerCase();
+
+				return (
+					<li
+						class="pub-item"
+						data-search={searchText}
+						data-tags={tags.join(',')}
+						data-year={year}
+					>
+						{post.data.cover && (
+							<a class="pub-thumb-link" href={`/publications/${post.id}/`} tabindex="-1" aria-hidden="true">
+								<Image
+									class="pub-thumb"
+									src={post.data.cover}
+									alt={post.data.coverAlt ?? post.data.title}
+									width={240}
+								/>
+							</a>
+						)}
+						<div class="pub-item-body">
+							<p class="meta">
+								<a href={category.href}>{category.shortLabel}</a>
+								{' · '}
+								<span>{post.data.publisher}</span>
+								{' · '}
+								<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+								{' · '}
+								<a href={language.href}>{language.label}</a>
+							</p>
+							<a class="post-title" href={`/publications/${post.id}/`} lang={post.data.language}>
+								{post.data.title}{post.data.draft ? ' (Draft)' : ''}
+							</a>
+							<p>{post.data.description}</p>
+						</div>
+					</li>
+				);
+			})}
+		</ul>
+		<p class="meta pub-empty" hidden>No publications match your search or filters.</p>
+	</>
 )}
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.pub-filters');
+	const list = document.querySelector<HTMLUListElement>('[data-pub-list]');
+	if (form && list) {
+		const searchInput = form.querySelector<HTMLInputElement>('#pub-search');
+		const topicSelect = form.querySelector<HTMLSelectElement>('#pub-topic');
+		const yearSelect = form.querySelector<HTMLSelectElement>('#pub-year');
+		const resetBtn = form.querySelector<HTMLButtonElement>('.filter-reset');
+		const statusEl = document.querySelector<HTMLParagraphElement>('.pub-filter-status');
+		const emptyEl = document.querySelector<HTMLParagraphElement>('.pub-empty');
+		const items = Array.from(list.querySelectorAll<HTMLLIElement>('.pub-item'));
+
+		const params = new URLSearchParams(window.location.search);
+		if (searchInput && params.has('q')) searchInput.value = params.get('q') ?? '';
+		if (topicSelect && params.has('topic')) topicSelect.value = params.get('topic') ?? '';
+		if (yearSelect && params.has('year')) yearSelect.value = params.get('year') ?? '';
+
+		const applyFilters = () => {
+			const q = (searchInput?.value ?? '').trim().toLowerCase();
+			const topic = topicSelect?.value ?? '';
+			const year = yearSelect?.value ?? '';
+			const isFiltered = Boolean(q || topic || year);
+
+			let visible = 0;
+			for (const item of items) {
+				const haystack = item.dataset.search ?? '';
+				const itemTags = (item.dataset.tags ?? '').split(',').filter(Boolean);
+				const itemYear = item.dataset.year ?? '';
+
+				const matchesQ = !q || q.split(/\s+/).every((term) => haystack.includes(term));
+				const matchesTopic = !topic || itemTags.includes(topic);
+				const matchesYear = !year || itemYear === year;
+				const show = matchesQ && matchesTopic && matchesYear;
+
+				item.hidden = !show;
+				if (show) visible += 1;
+			}
+
+			if (resetBtn) resetBtn.hidden = !isFiltered;
+			if (emptyEl) emptyEl.hidden = visible > 0;
+			if (statusEl) {
+				statusEl.hidden = !isFiltered;
+				statusEl.textContent = isFiltered
+					? `Showing ${visible} of ${items.length} ${items.length === 1 ? 'publication' : 'publications'}`
+					: '';
+			}
+		};
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			applyFilters();
+		});
+		searchInput?.addEventListener('input', applyFilters);
+		topicSelect?.addEventListener('change', applyFilters);
+		yearSelect?.addEventListener('change', applyFilters);
+		form.addEventListener('reset', () => {
+			queueMicrotask(applyFilters);
+		});
+
+		applyFilters();
+	}
+</script>

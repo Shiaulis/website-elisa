@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { publicationCategories } from '../src/data/publications.ts';
+import { publicationCategories, publicationLanguages } from '../src/data/publications.ts';
 import { site } from '../src/data/site.ts';
 
 describe('site configuration', () => {
@@ -33,6 +33,15 @@ describe('site configuration', () => {
 			assert.ok(cat.href.startsWith('/publications/'));
 		}
 	});
+
+	it('defines publication languages', () => {
+		assert.equal(publicationLanguages.length, 2);
+		for (const lang of publicationLanguages) {
+			assert.ok(lang.id === 'et' || lang.id === 'en');
+			assert.ok(lang.label.length > 0);
+			assert.ok(lang.href.startsWith('/publications/language/'));
+		}
+	});
 });
 
 describe('publications', () => {
@@ -57,6 +66,7 @@ describe('publications', () => {
 			assert.match(frontmatter, /^publisher:\s*.+/m);
 			assert.match(frontmatter, /^role:\s*.+/m);
 			assert.match(frontmatter, /^sourceUrl:\s*"https?:\/\/.+"/m);
+			assert.doesNotMatch(frontmatter, /^tags:\s*\[[^\]]*"(?:english|estonian|en|et)"/m);
 		});
 	}
 });

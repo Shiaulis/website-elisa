@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PublicationList from '../../components/PublicationList.astro';
-import { site } from '../../data/site';
-import { publicationCategories, type PublicationCategory } from '../../data/publications';
-import { getCategoryCounts, getSortedPublications } from '../../utils/publications';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PublicationList from '../../../components/PublicationList.astro';
+import { site } from '../../../data/site';
+import { publicationCategories, type PublicationCategory } from '../../../data/publications';
+import { getCategoryCounts, getLanguageCounts, getSortedPublications } from '../../../utils/publications';
 
 export function getStaticPaths() {
 	return publicationCategories.map((category) => ({
@@ -18,7 +18,8 @@ interface Props {
 
 const { category } = Astro.props;
 const allPosts = await getSortedPublications(import.meta.env.DEV);
-const counts = getCategoryCounts(allPosts);
+const categoryCounts = getCategoryCounts(allPosts);
+const languageCounts = getLanguageCounts(allPosts, category.id);
 const posts = allPosts.filter((post) => post.data.category === category.id);
 ---
 
@@ -30,5 +31,10 @@ const posts = allPosts.filter((post) => post.data.category === category.id);
 	<h1>{category.label}</h1>
 	<p class="lead">{category.description}</p>
 
-	<PublicationList posts={posts} activeCategory={category.id} counts={counts} />
+	<PublicationList
+		posts={posts}
+		activeCategory={category.id}
+		categoryCounts={categoryCounts}
+		languageCounts={languageCounts}
+	/>
 </BaseLayout>

@@ -9,7 +9,7 @@ role: "Author"
 sourceUrl: "https://dea.digar.ee/?a=d&d=AKkaitsekodu202302-2.2.31.1"
 cover: ../../assets/publications/womens-voluntary-defence-organization-innovates/photo-1.jpg
 coverAlt: "Illustration from The Women’s Voluntary Defence Organization Innovates in an Unstable World (Kaitse Kodu! (2023/02 Special))"
-tags: ["kaitse-kodu", "naiskodukaitse", "english", "training"]
+tags: ["kaitse-kodu", "naiskodukaitse", "training"]
 ---
 
 ![The Women’s Voluntary Defence Organization Innovates in an Unstable World](../../assets/publications/womens-voluntary-defence-organization-innovates/photo-1.jpg)

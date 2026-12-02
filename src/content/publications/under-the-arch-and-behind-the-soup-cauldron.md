@@ -9,7 +9,7 @@ role: "Co-author"
 sourceUrl: "https://dea.digar.ee/?a=d&d=AKkaitsekodu202605.2.13.2"
 cover: ../../assets/publications/under-the-arch-and-behind-the-soup-cauldron/photo-1.jpg
 coverAlt: "Illustration from Under the Arch and Behind the Soup Cauldron – The Women’s Voluntary Defence Organization’s Full-Throated Contingent at the Song Festival (Kaitse Kodu! (2026/05))"
-tags: ["kaitse-kodu", "naiskodukaitse", "english", "song-festival"]
+tags: ["kaitse-kodu", "naiskodukaitse", "song-festival"]
 ---
 
 ![Under the Arch and Behind the Soup Cauldron – The Women’s Voluntary Defence Organization’s Full-Throated Contingent at the Song Festival](../../assets/publications/under-the-arch-and-behind-the-soup-cauldron/photo-1.jpg)

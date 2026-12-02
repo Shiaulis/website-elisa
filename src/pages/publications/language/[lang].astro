@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PublicationList from '../../../components/PublicationList.astro';
+import { site } from '../../../data/site';
+import { publicationLanguages, type PublicationLanguage } from '../../../data/publications';
+import { getCategoryCounts, getLanguageCounts, getSortedPublications } from '../../../utils/publications';
+
+export function getStaticPaths() {
+	return publicationLanguages.map((language) => ({
+		params: { lang: language.id },
+		props: { language },
+	}));
+}
+
+interface Props {
+	language: PublicationLanguage;
+}
+
+const { language } = Astro.props;
+const allPosts = await getSortedPublications(import.meta.env.DEV);
+const categoryCounts = getCategoryCounts(allPosts, language.id);
+const languageCounts = getLanguageCounts(allPosts);
+const posts = allPosts.filter((post) => post.data.language === language.id);
+---
+
+<BaseLayout
+	title={`${language.label} Publications | ${site.name}`}
+	description={`Publications in ${language.label} by or featuring ${site.name}.`}
+>
+	<p class="eyebrow"><a href="/publications/">Publications</a></p>
+	<h1>Publications in {language.label}</h1>
+	<p class="lead">
+		Showing {posts.length} {posts.length === 1 ? 'publication' : 'publications'} in {language.label}.
+	</p>
+
+	<PublicationList
+		posts={posts}
+		activeLanguage={language.id}
+		categoryCounts={categoryCounts}
+		languageCounts={languageCounts}
+	/>
+</BaseLayout>

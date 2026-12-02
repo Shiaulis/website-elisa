@@ -9,7 +9,7 @@ role: "Spokesperson / Interviewee"
 sourceUrl: "https://news.err.ee/1608516956/women-volunteering-for-estonian-defense-groups-after-russia-attacks-ukraine"
 cover: ../../assets/publications/err-news-women-volunteering-defense-groups/cover.jpg
 coverAlt: "Women volunteering for Estonian defense groups after Russia attacks Ukraine"
-tags: ["english", "naiskodukaitse", "ole-valmis", "media"]
+tags: ["naiskodukaitse", "ole-valmis", "media"]
 ---
 
 ![Unit of Naiskodukaitse at the Estonian Independence Day parade](../../assets/publications/err-news-women-volunteering-defense-groups/cover.jpg)

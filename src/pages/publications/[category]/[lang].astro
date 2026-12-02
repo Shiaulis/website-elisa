@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PublicationList from '../../../components/PublicationList.astro';
+import { site } from '../../../data/site';
+import {
+	publicationCategories,
+	publicationLanguages,
+	type PublicationCategory,
+	type PublicationLanguage,
+} from '../../../data/publications';
+import { getCategoryCounts, getLanguageCounts, getSortedPublications } from '../../../utils/publications';
+
+export function getStaticPaths() {
+	return publicationCategories.flatMap((category) =>
+		publicationLanguages.map((language) => ({
+			params: { category: category.id, lang: language.id },
+			props: { category, language },
+		})),
+	);
+}
+
+interface Props {
+	category: PublicationCategory;
+	language: PublicationLanguage;
+}
+
+const { category, language } = Astro.props;
+const allPosts = await getSortedPublications(import.meta.env.DEV);
+const categoryCounts = getCategoryCounts(allPosts, language.id);
+const languageCounts = getLanguageCounts(allPosts, category.id);
+const posts = allPosts.filter(
+	(post) => post.data.category === category.id && post.data.language === language.id,
+);
+---
+
+<BaseLayout
+	title={`${category.label} (${language.label}) | ${site.name}`}
+	description={`${language.label} ${category.label.toLowerCase()} by ${site.name}.`}
+>
+	<p class="eyebrow">
+		<a href="/publications/">Publications</a>
+		{' · '}
+		<a href={category.href}>{category.label}</a>
+	</p>
+	<h1>{category.label} — {language.label}</h1>
+	<p class="lead">{category.description}</p>
+
+	<PublicationList
+		posts={posts}
+		activeCategory={category.id}
+		activeLanguage={language.id}
+		categoryCounts={categoryCounts}
+		languageCounts={languageCounts}
+	/>
+</BaseLayout>

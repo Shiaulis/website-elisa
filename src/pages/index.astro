@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-import { publicationCategories, publicationCategoryById } from '../data/publications';
+import { publicationCategories, publicationCategoryById, publicationLanguageById } from '../data/publications';
 import { formatDate } from '../utils/date';
 import { getCategoryCounts, getSortedPublications } from '../utils/publications';
 
@@ -67,6 +67,7 @@ const posts = allPosts.slice(0, 5);
 			<ul class="post-list recent-list">
 				{posts.map((post) => {
 					const category = publicationCategoryById[post.data.category];
+					const language = publicationLanguageById[post.data.language];
 					return (
 						<li>
 							<p class="meta">
@@ -75,9 +76,11 @@ const posts = allPosts.slice(0, 5);
 								<span>{post.data.publisher}</span>
 								{' · '}
 								<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+								{' · '}
+								<a href={language.href}>{language.label}</a>
 							</p>
 							<div>
-								<a class="post-title" href={`/publications/${post.id}/`}>
+								<a class="post-title" href={`/publications/${post.id}/`} lang={post.data.language}>
 									{post.data.title}{post.data.draft ? ' (Draft)' : ''}
 								</a>
 								<p>{post.data.description}</p>

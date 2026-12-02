@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
-import { publicationCategoryById } from '../../data/publications';
+import { publicationCategoryById, publicationLanguageById } from '../../data/publications';
 import { formatDate } from '../../utils/date';
 import { getSortedPublications } from '../../utils/publications';
 
@@ -17,6 +17,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const category = publicationCategoryById[post.data.category];
+const language = publicationLanguageById[post.data.language];
 ---
 
 <BaseLayout
@@ -31,7 +32,7 @@ const category = publicationCategoryById[post.data.category];
 			<p class="eyebrow">
 				<a href={category.href}>{category.label}</a>
 			</p>
-			<h1>{post.data.title}</h1>
+			<h1 lang={post.data.language}>{post.data.title}</h1>
 			<p class="meta">
 				<span>{post.data.publisher}</span>
 				{' · '}
@@ -39,12 +40,12 @@ const category = publicationCategoryById[post.data.category];
 				{' · '}
 				<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
 				{' · '}
-				<span>{post.data.language === 'et' ? 'Estonian' : 'English'}</span>
+				<a href={language.href}>{language.label}</a>
 				{post.data.draft && <span> · Draft</span>}
 			</p>
 			<p class="lead">{post.data.description}</p>
 		</header>
-		<div class="prose">
+		<div class="prose" lang={post.data.language}>
 			<Content />
 		</div>
 	</article>

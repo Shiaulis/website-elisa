@@ -1,4 +1,5 @@
 export type PublicationCategoryId = 'articles' | 'interviews' | 'audio-video' | 'translations';
+export type PublicationLanguageId = 'et' | 'en';
 
 export interface PublicationCategory {
 	id: PublicationCategoryId;
@@ -6,6 +7,12 @@ export interface PublicationCategory {
 	shortLabel: string;
 	href: string;
 	description: string;
+}
+
+export interface PublicationLanguage {
+	id: PublicationLanguageId;
+	label: string;
+	href: string;
 }
 
 export const publicationCategories: readonly PublicationCategory[] = [
@@ -42,6 +49,33 @@ export const publicationCategories: readonly PublicationCategory[] = [
 	},
 ] as const;
 
+export const publicationLanguages: readonly PublicationLanguage[] = [
+	{
+		id: 'et',
+		label: 'Estonian',
+		href: '/publications/language/et/',
+	},
+	{
+		id: 'en',
+		label: 'English',
+		href: '/publications/language/en/',
+	},
+] as const;
+
 export const publicationCategoryById = Object.fromEntries(
 	publicationCategories.map((cat) => [cat.id, cat]),
 ) as Record<PublicationCategoryId, PublicationCategory>;
+
+export const publicationLanguageById = Object.fromEntries(
+	publicationLanguages.map((lang) => [lang.id, lang]),
+) as Record<PublicationLanguageId, PublicationLanguage>;
+
+export function getPublicationsUrl(
+	category?: PublicationCategoryId,
+	language?: PublicationLanguageId,
+): string {
+	if (category && language) return `/publications/${category}/${language}/`;
+	if (category) return `/publications/${category}/`;
+	if (language) return `/publications/language/${language}/`;
+	return '/publications/';
+}

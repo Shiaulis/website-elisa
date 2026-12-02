@@ -2,10 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { site } from '../../data/site';
-import { getCategoryCounts, getSortedPublications } from '../../utils/publications';
+import { getCategoryCounts, getLanguageCounts, getSortedPublications } from '../../utils/publications';
 
 const posts = await getSortedPublications(import.meta.env.DEV);
-const counts = getCategoryCounts(posts);
+const categoryCounts = getCategoryCounts(posts);
+const languageCounts = getLanguageCounts(posts);
 ---
 
 <BaseLayout
@@ -14,8 +15,12 @@ const counts = getCategoryCounts(posts);
 >
 	<h1>Publications</h1>
 	<p class="lead">
-		Articles, media interviews, podcasts, and translations by {site.name}. Browse everything below or pick a category.
+		Articles, media interviews, podcasts, and translations by {site.name}. Filter by category or language below.
 	</p>
 
-	<PublicationList posts={posts} counts={counts} />
+	<PublicationList
+		posts={posts}
+		categoryCounts={categoryCounts}
+		languageCounts={languageCounts}
+	/>
 </BaseLayout>
