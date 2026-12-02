@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { publicationCategoryById, publicationCategories, type PublicationCategoryId } from '../data/publications';
+import { formatDate } from '../utils/date';
+
+interface Props {
+	posts: CollectionEntry<'publications'>[];
+	activeCategory?: PublicationCategoryId;
+	counts: Record<'all' | PublicationCategoryId, number>;
+}
+
+const { posts, activeCategory, counts } = Astro.props;
+---
+
+<nav class="category-tabs" aria-label="Publication categories">
+	<a href="/publications/" aria-current={!activeCategory ? 'page' : undefined}>
+		All ({counts.all})
+	</a>
+	{publicationCategories.map((cat) => (
+		<a href={cat.href} aria-current={activeCategory === cat.id ? 'page' : undefined}>
+			{cat.shortLabel} ({counts[cat.id]})
+		</a>
+	))}
+</nav>
+
+{posts.length === 0 ? (
+	<p class="meta">No publications in this category yet.</p>
+) : (
+	<ul class="pub-list">
+		{posts.map((post) => {
+			const category = publicationCategoryById[post.data.category];
+			return (
+				<li class="pub-item">
+					{post.data.cover && (
+						<a class="pub-thumb-link" href={`/publications/${post.id}/`} tabindex="-1" aria-hidden="true">
+							<Image
+								class="pub-thumb"
+								src={post.data.cover}
+								alt={post.data.coverAlt ?? post.data.title}
+								width={240}
+							/>
+						</a>
+					)}
+					<div class="pub-item-body">
+						<p class="meta">
+							<a href={category.href}>{category.shortLabel}</a>
+							{' · '}
+							<span>{post.data.publisher}</span>
+							{' · '}
+							<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+							{post.data.language === 'et' ? ' · Eesti keeles' : ' · English'}
+						</p>
+						<a class="post-title" href={`/publications/${post.id}/`}>
+							{post.data.title}{post.data.draft ? ' (Draft)' : ''}
+						</a>
+						<p>{post.data.description}</p>
+					</div>
+				</li>
+			);
+		})}
+	</ul>
+)}

@@ -2,15 +2,17 @@
 
 One-time setup performed by the maintainer before the first live deploy.
 
-## 1. Domain placeholders
+## 1. Domain configuration
 
-Replace `https://elisa.example` with Elisa's real domain in:
+The site URL is configured as `https://liisu.telbin.dev` in:
 
 - `astro.config.mjs` (`site`)
 - `src/layouts/BaseLayout.astro` (fallback `siteURL`)
 - `src/pages/rss.xml.ts` (fallback `siteURL`)
 - `src/data/site.ts` (`email`)
-- `public/.htaccess` (uncomment and update the `www` → apex redirect)
+- `public/.htaccess` (`www.liisu.telbin.dev` → `https://liisu.telbin.dev` redirect)
+
+On Hostinger, create the `liisu.telbin.dev` subdomain with SSL enabled and point `SSH_TARGET_DIR` below to that subdomain's `public_html` directory.
 
 ## 2. GitHub Repository Secrets
 

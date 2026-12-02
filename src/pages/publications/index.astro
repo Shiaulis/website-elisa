@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { site } from '../../data/site';
+import { getCategoryCounts, getSortedPublications } from '../../utils/publications';
+
+const posts = await getSortedPublications(import.meta.env.DEV);
+const counts = getCategoryCounts(posts);
+---
+
+<BaseLayout
+	title={`Publications | ${site.name}`}
+	description={`Articles, media interviews, podcasts, and book translations by ${site.name}.`}
+>
+	<h1>Publications</h1>
+	<p class="lead">
+		Articles, media interviews, podcasts, and translations by {site.name}. Browse everything below or pick a category.
+	</p>
+
+	<PublicationList posts={posts} counts={counts} />
+</BaseLayout>

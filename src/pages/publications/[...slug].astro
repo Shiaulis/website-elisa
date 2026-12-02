@@ -1,12 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
+import { publicationCategoryById } from '../../data/publications';
 import { formatDate } from '../../utils/date';
+import { getSortedPublications } from '../../utils/publications';
 
 export async function getStaticPaths() {
-	const showDrafts = import.meta.env.DEV;
-	const posts = await getCollection('writing', ({ data }) => showDrafts || !data.draft);
+	const posts = await getSortedPublications(import.meta.env.DEV);
 	return posts.map((post) => ({
 		params: { slug: post.id },
 		props: { post },
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const category = publicationCategoryById[post.data.category];
 ---
 
 <BaseLayout
@@ -25,18 +27,22 @@ const { Content } = await render(post);
 	modifiedTime={post.data.updatedDate}
 >
 	<article>
-		<header>
-			<p class="meta">
-				<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-				{post.data.updatedDate && (
-					<span>
-						{' · Updated '}
-						<time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
-					</span>
-				)}
-				{post.data.draft && <span> · Draft</span>}
+		<header class="pub-header">
+			<p class="eyebrow">
+				<a href={category.href}>{category.label}</a>
 			</p>
 			<h1>{post.data.title}</h1>
+			<p class="meta">
+				<span>{post.data.publisher}</span>
+				{' · '}
+				<span>{post.data.role}</span>
+				{' · '}
+				<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+				{' · '}
+				<span>{post.data.language === 'et' ? 'Estonian' : 'English'}</span>
+				{post.data.draft && <span> · Draft</span>}
+			</p>
+			<p class="lead">{post.data.description}</p>
 		</header>
 		<div class="prose">
 			<Content />

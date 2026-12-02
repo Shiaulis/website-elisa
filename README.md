@@ -14,8 +14,8 @@ You don't need to know Git or coding to update this website:
 
 ## Where content lives
 
-* **Bio, highlights, email & social links:** [src/data/site.ts](src/data/site.ts)
-* **Blog / writing posts:** Markdown files in [src/content/writing/](src/content/writing/)
+* **Bio, what I do, email, phone & social links:** [src/data/site.ts](src/data/site.ts)
+* **Publications (articles, media, podcasts, translations):** Markdown files in [src/content/publications/](src/content/publications/) with local images in [src/assets/publications/](src/assets/publications/)
 * **Colors & typography:** [BRAND.md](BRAND.md) and [src/styles/global.css](src/styles/global.css)
 
 ## Everyday commands

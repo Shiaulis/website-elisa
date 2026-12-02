@@ -1,33 +1,55 @@
 ---
 import { site } from '../data/site';
+import { publicationCategories } from '../data/publications';
 
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
 
-const navItems = [
-	{ label: 'Home', href: '/' },
-	{ label: 'About', href: '/about/' },
-	{ label: 'Writing', href: '/writing/' },
-	{ label: 'Contact', href: '/contact/' },
-];
-
 function isCurrent(href: string): boolean {
 	if (href === '/') return pathname === '/';
-	return pathname === href || pathname.startsWith(href);
+	return pathname === href;
 }
+
+const isPublicationsSection = pathname.startsWith('/publications/');
 ---
 
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="site-brand" href="/">{site.name}</a>
 		<nav class="site-nav" aria-label="Primary">
-			<ul>
-				{navItems.map((item) => (
-					<li>
-						<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-							{item.label}
-						</a>
-					</li>
-				))}
+			<ul class="nav-list">
+				<li>
+					<a href="/" aria-current={isCurrent('/') ? 'page' : undefined}>Home</a>
+				</li>
+				<li>
+					<a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a>
+				</li>
+				<li class="nav-dropdown-item">
+					<details class="nav-dropdown">
+						<summary class="nav-dropdown-trigger" data-active={isPublicationsSection ? 'true' : undefined}>
+							<span>Publications</span>
+							<svg class="nav-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</summary>
+						<ul class="nav-dropdown-menu">
+							<li>
+								<a href="/publications/" aria-current={isCurrent('/publications/') ? 'page' : undefined}>
+									All Publications
+								</a>
+							</li>
+							{publicationCategories.map((cat) => (
+								<li>
+									<a href={cat.href} aria-current={isCurrent(cat.href) ? 'page' : undefined}>
+										{cat.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</details>
+				</li>
+				<li>
+					<a href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Contact</a>
+				</li>
 			</ul>
 		</nav>
 	</div>

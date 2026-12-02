@@ -1,33 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
+import { publicationCategories, publicationCategoryById } from '../data/publications';
 import { formatDate } from '../utils/date';
+import { getCategoryCounts, getSortedPublications } from '../utils/publications';
 
-const showDrafts = import.meta.env.DEV;
-const posts = (await getCollection('writing', ({ data }) => showDrafts || !data.draft))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 3);
+const allPosts = await getSortedPublications(import.meta.env.DEV);
+const counts = getCategoryCounts(allPosts);
+const posts = allPosts.slice(0, 5);
 ---
 
 <BaseLayout title={site.fullTitle} description={site.description}>
 	<section aria-labelledby="intro-heading">
-		<p class="eyebrow">{site.location}</p>
-		<h1 id="intro-heading">Hi, I'm {site.name}.</h1>
-		<p class="lead">{site.tagline}</p>
-		<p>{site.aboutIntro[0]}</p>
-		<div class="cta-row">
-			<a class="button-link" href="/contact/">Get in touch</a>
-			<a class="button-link secondary" href="/about/">More about me</a>
+		<div class="hero-split">
+			<div>
+				<h1 id="intro-heading">Hi, I'm {site.name}.</h1>
+				<p class="lead">{site.tagline}</p>
+				<div class="cta-row">
+					<a class="button-link" href="/publications/">Browse publications</a>
+					<a class="button-link secondary" href="/about/">More about me</a>
+				</div>
+			</div>
+			<figure class="hero-photo-frame">
+				<img
+					class="hero-photo"
+					src="/images/elisa-portrait.jpg"
+					alt="Elisa Jakson smiling at her desk with glasses and a mug of coffee."
+					width={739}
+					height={1062}
+					fetchpriority="high"
+				/>
+			</figure>
 		</div>
 	</section>
 
-	<section aria-labelledby="highlights-heading">
-		<h2 id="highlights-heading">Highlights</h2>
-		<div class="card-grid">
-			{site.highlights.map((item) => (
-				<article class="card">
-					{item.year && <p class="meta">{item.year}</p>}
+	<section aria-labelledby="what-i-do-heading">
+		<h2 id="what-i-do-heading">What I do</h2>
+		<div class="card-grid work-grid">
+			{site.whatIDo.map((item) => (
+				<article class="work-item">
 					<h3>{item.title}</h3>
 					<p>{item.summary}</p>
 				</article>
@@ -35,24 +46,49 @@ const posts = (await getCollection('writing', ({ data }) => showDrafts || !data.
 		</div>
 	</section>
 
-	<section aria-labelledby="recent-writing-heading">
-		<h2 id="recent-writing-heading">Recent writing</h2>
+	<section aria-labelledby="categories-heading">
+		<h2 id="categories-heading">What I publish</h2>
+		<div class="card-grid category-grid">
+			{publicationCategories.map((cat) => (
+				<article class="card">
+					<p class="meta">{counts[cat.id]} {counts[cat.id] === 1 ? 'item' : 'items'}</p>
+					<h3><a href={cat.href}>{cat.label}</a></h3>
+					<p>{cat.description}</p>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section aria-labelledby="recent-publications-heading">
+		<h2 id="recent-publications-heading">Recent publications</h2>
 		{posts.length === 0 ? (
-			<p class="meta">No posts published yet.</p>
+			<p class="meta">No publications yet.</p>
 		) : (
-			<ul class="post-list">
-				{posts.map((post) => (
-					<li>
-						<a class="post-title" href={`/writing/${post.id}/`}>
-							{post.data.title}{post.data.draft ? ' (Draft)' : ''}
-						</a>
-						<p class="meta">
-							<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-						</p>
-						<p>{post.data.description}</p>
-					</li>
-				))}
+			<ul class="post-list recent-list">
+				{posts.map((post) => {
+					const category = publicationCategoryById[post.data.category];
+					return (
+						<li>
+							<p class="meta">
+								<a href={category.href}>{category.shortLabel}</a>
+								{' · '}
+								<span>{post.data.publisher}</span>
+								{' · '}
+								<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+							</p>
+							<div>
+								<a class="post-title" href={`/publications/${post.id}/`}>
+									{post.data.title}{post.data.draft ? ' (Draft)' : ''}
+								</a>
+								<p>{post.data.description}</p>
+							</div>
+						</li>
+					);
+				})}
 			</ul>
 		)}
+		<p class="section-more">
+			<a href="/publications/">View all {counts.all} publications →</a>
+		</p>
 	</section>
 </BaseLayout>

@@ -1,12 +1,12 @@
 # Serve the site's own 404 page for missing URLs
 ErrorDocument 404 /404.html
 
-# TODO: Uncomment and update with Elisa's real domain to redirect www to apex:
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTP_HOST} ^www\.elisa\.example$ [NC]
-#   RewriteRule ^ https://elisa.example%{REQUEST_URI} [R=301,L]
-# </IfModule>
+# Redirect www.liisu.telbin.dev to the canonical https://liisu.telbin.dev
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.liisu\.telbin\.dev$ [NC]
+  RewriteRule ^ https://liisu.telbin.dev%{REQUEST_URI} [R=301,L]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=86400"
@@ -14,7 +14,7 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   # Part 1 of 2: Astro injects per-page <meta> CSP hashes for scripts/styles.
-  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 
   <FilesMatch "\.(html|xml)$">
     Header always set Cache-Control "no-cache"

@@ -23,7 +23,7 @@ const {
 	modifiedTime,
 } = Astro.props;
 
-const siteURL = Astro.site ?? new URL('https://elisa.example');
+const siteURL = Astro.site ?? new URL('https://liisu.telbin.dev');
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const homeURL = new URL('/', siteURL).href;
 

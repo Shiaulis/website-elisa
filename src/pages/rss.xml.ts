@@ -1,12 +1,11 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { site } from '../data/site';
+import { getSortedPublications } from '../utils/publications';
 
 export const GET: APIRoute = async (context) => {
-	const siteURL = context.site ?? new URL('https://elisa.example');
-	const posts = (await getCollection('writing', ({ data }) => !data.draft))
-		.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+	const siteURL = context.site ?? new URL('https://liisu.telbin.dev');
+	const posts = await getSortedPublications(false);
 
 	return rss({
 		title: site.name,
@@ -21,8 +20,8 @@ export const GET: APIRoute = async (context) => {
 			title: post.data.title,
 			description: post.data.description,
 			pubDate: post.data.pubDate,
-			link: `/writing/${post.id}/`,
-			categories: post.data.tags,
+			link: `/publications/${post.id}/`,
+			categories: [post.data.category, ...(post.data.tags ?? [])],
 		})),
 	});
 };

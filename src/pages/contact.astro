@@ -11,10 +11,11 @@ import { site } from '../data/site';
 	<p class="lead">{site.availability}</p>
 
 	<div class="card">
-		<h2>Direct email</h2>
+		<h2>Direct contact</h2>
 		<p>
-			The fastest way to reach me is by email at
-			<a href={`mailto:${site.email}`}>{site.email}</a>.
+			The fastest way to reach me is by email at{' '}
+			<a href={`mailto:${site.email}`}>{site.email}</a>, or by phone at{' '}
+			<a href={site.phoneHref}>{site.phone}</a>.
 		</p>
 
 		<h2>Elsewhere</h2>

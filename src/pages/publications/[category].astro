@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { site } from '../../data/site';
+import { publicationCategories, type PublicationCategory } from '../../data/publications';
+import { getCategoryCounts, getSortedPublications } from '../../utils/publications';
+
+export function getStaticPaths() {
+	return publicationCategories.map((category) => ({
+		params: { category: category.id },
+		props: { category },
+	}));
+}
+
+interface Props {
+	category: PublicationCategory;
+}
+
+const { category } = Astro.props;
+const allPosts = await getSortedPublications(import.meta.env.DEV);
+const counts = getCategoryCounts(allPosts);
+const posts = allPosts.filter((post) => post.data.category === category.id);
+---
+
+<BaseLayout
+	title={`${category.label} | ${site.name}`}
+	description={`${category.label} by ${site.name}: ${category.description}`}
+>
+	<p class="eyebrow"><a href="/publications/">Publications</a></p>
+	<h1>{category.label}</h1>
+	<p class="lead">{category.description}</p>
+
+	<PublicationList posts={posts} activeCategory={category.id} counts={counts} />
+</BaseLayout>

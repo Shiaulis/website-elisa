@@ -1,7 +1,6 @@
-export interface Highlight {
+export interface WorkArea {
 	title: string;
 	summary: string;
-	year?: string;
 }
 
 export interface SocialLink {
@@ -10,31 +9,46 @@ export interface SocialLink {
 }
 
 export const site = {
-	name: 'Elisa',
-	fullTitle: 'Elisa — Personal Website',
-	tagline: 'Notes, projects, and how to reach me.',
-	description: 'Personal website of Elisa: background, selected work, writing, and contact information.',
-	email: 'hello@elisa.example',
-	location: 'Tallinn, Estonia',
-	availability: 'Open to interesting conversations, collaborations, and coffee chats.',
+	name: 'Elisa Jakson',
+	fullTitle: 'Elisa Jakson — Naiskodukaitse, Crisis Preparedness & International Cooperation',
+	tagline: 'Development & Communications Specialist at Naiskodukaitse (Women’s Voluntary Defence Organization, Estonia).',
+	description:
+		'Personal website of Elisa Jakson: work at Naiskodukaitse (NKK), the Ole valmis! crisis-preparedness app, international outreach, and media contact.',
+	email: 'elisa.jakson@naiskodukaitse.ee',
+	phone: '+372 5383 0773',
+	phoneHref: 'tel:+37253830773',
+	location: 'Estonia',
+	availability:
+		'Open to media inquiries, international partner collaborations, and speaking invitations on Naiskodukaitse and civil crisis preparedness.',
 	aboutIntro: [
-		'Hello! I am Elisa. This is my corner of the internet where I share what I am working on, what I am learning, and how to get in touch.',
-		'Replace these paragraphs in src/data/site.ts with your own story—no layout or code changes needed.',
+		'I am Elisa Jakson, a development and communications specialist at Naiskodukaitse (NKK)—Estonia’s Women’s Voluntary Defence Organization, part of the Estonian Defence League (Kaitseliit).',
+		'My work connects crisis preparedness, public communication, and international cooperation: helping households prepare practically for emergencies while representing Estonia’s whole-of-society defence model to media and partners abroad.',
+		'I am one of the core people behind the “Ole valmis!” (“Be Ready!”) mobile application and continue to support its development and outreach alongside public relations, international partnerships, and the annual “Anname au!” (Blue Hepatica) veteran support campaign.',
 	],
-	highlights: [
+	whatIDo: [
 		{
-			title: 'Current focus',
-			year: '2026',
-			summary: 'A short 1–2 sentence description of your main project, role, or creative work.',
+			title: 'Development & Communications at Naiskodukaitse',
+			summary:
+				'Supporting volunteer public relations across Estonia, writing for Kaitse Kodu!, and leading nationwide initiatives such as the “Anname au!” (Blue Hepatica) veteran support campaign.',
 		},
 		{
-			title: 'Past work & community',
-			year: '2024–2025',
-			summary: 'Another highlight you are proud of—an event, initiative, or collaboration.',
+			title: '“Ole valmis!” Crisis-Preparedness App',
+			summary:
+				'Co-creating and championing Naiskodukaitse’s official emergency-readiness app—offering practical survival guides, home checklists, and hazard alerts in Estonian, English, and Russian.',
 		},
-	] satisfies Highlight[],
+		{
+			title: 'Crisis Preparedness & Safety Training',
+			summary:
+				'Helping households prepare for emergencies through public “Ole valmis!” safety camps, new volunteer training formats, and practical advice on radio, television, and podcasts.',
+		},
+		{
+			title: 'International Cooperation & Outreach',
+			summary:
+				'Coordinating Naiskodukaitse’s international outreach, hosting foreign delegations, and sharing Estonia’s whole-of-society civil-defence model with partner organizations and media abroad.',
+		},
+	] as readonly WorkArea[],
 	socialLinks: [
-		{ label: 'LinkedIn', href: 'https://linkedin.com' },
-		{ label: 'Instagram', href: 'https://instagram.com' },
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/elisa-jakson-82531057/' },
+		{ label: 'Facebook', href: 'https://www.facebook.com/jaksonelisa' },
 	] satisfies SocialLink[],
 } as const;

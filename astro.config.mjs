@@ -4,8 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: Replace with Elisa's real domain before launch (and update public/.htaccess).
-	site: 'https://elisa.example',
+	site: 'https://liisu.telbin.dev',
 	// Fonts are downloaded at build time and served locally (no external requests to Google Fonts).
 	fonts: [
 		{
@@ -27,7 +26,8 @@ export default defineConfig({
 			fallbacks: ['Georgia', 'serif'],
 		},
 	],
-	// Build-time <meta> CSP with sha256 hashes. Complemented by response headers in public/.htaccess.
+	// Build-time <meta> CSP with sha256 hashes. Complemented by response headers in public/.htaccess
+	// (including upgrade-insecure-requests on Apache so local http://localhost previews work in Safari).
 	security: {
 		csp: {
 			directives: [
@@ -35,7 +35,6 @@ export default defineConfig({
 				"img-src 'self'",
 				"font-src 'self'",
 				"connect-src 'self'",
-				'upgrade-insecure-requests',
 			],
 		},
 	},
