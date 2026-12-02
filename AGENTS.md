@@ -18,7 +18,7 @@ npm test          # single gate: astro check + unit tests + production build
 npm run preview   # serve the built dist/ locally
 ```
 
-`npm test` is the verification gate and must pass with 0 errors and 0 warnings before opening a PR or asking the owner to review.
+`npm test` is the verification gate and must pass with 0 errors and 0 warnings before asking the owner to review or pushing to `main`.
 
 ## Layout
 
@@ -42,10 +42,8 @@ npm run preview   # serve the built dist/ locally
 
 ## Git workflow
 
-- Default branch is `main`. Never push directly to `main` and never force-push.
-- Do all work on a short topic branch (e.g., `elisa/update-bio` or `andi/fix-header`).
-- **Mandatory preview gate before publishing:** Whenever a change affects the rendered site, run `npm test`, start `npm run preview`, give the owner the preview URL and the exact pages to check (or screenshots), and wait for their explicit OK before merging. Always stop the `astro preview` process afterwards.
-- Open PRs ready for review (not draft: CodeRabbit skips drafts), using `.github/pull_request_template.md` and a short imperative PR title. Squash-merge only after CI is green and the owner has approved.
+- This repo does not use pull requests. Commit and push directly to `main`; never force-push. Every push to `main` publishes the live site.
+- **Mandatory preview gate before publishing:** Whenever a change affects the rendered site, run `npm test`, start `npm run preview`, give the owner the preview URL and the exact pages to check (or screenshots), and wait for their explicit OK before pushing. Always stop the `astro preview` process afterwards.
 - Keep GitHub Actions pinned to full commit SHAs with a `# vX.Y.Z` version comment.
 
 ## Safety

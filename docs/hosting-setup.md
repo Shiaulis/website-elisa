@@ -27,10 +27,6 @@ In GitHub **Settings → Secrets and variables → Actions**, add:
 | `SSH_PRIVATE_KEY` | Dedicated deploy SSH private key |
 | `SSH_KNOWN_HOSTS` | Output of `ssh-keyscan -p <port> <host>` |
 
-## 3. Branch Protection on `main`
+## 3. Publishing
 
-Enable branch protection for `main`:
-
-- Require a pull request before merging (squash-merge only, delete branches on merge).
-- Require status check `verify` (from `.github/workflows/ci.yml`) to pass.
-- Require 1 approval (`@Shiaulis` via `.github/CODEOWNERS`).
+Changes are pushed directly to `main` (no pull requests). Do not require pull requests in branch protection. The deploy workflow runs `npm test` before uploading, so a failing check stops publishing.
