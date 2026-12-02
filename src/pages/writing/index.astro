@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { formatDate } from '../../utils/date';
+
+const showDrafts = import.meta.env.DEV;
+const posts = (await getCollection('writing', ({ data }) => showDrafts || !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+	title={`Writing | ${site.name}`}
+	description={`Notes and articles by ${site.name}.`}
+>
+	<h1>Writing</h1>
+	<p class="lead">Short notes, updates, and longer reflections.</p>
+
+	{posts.length === 0 ? (
+		<p class="meta">No posts published yet.</p>
+	) : (
+		<ul class="post-list">
+			{posts.map((post) => (
+				<li>
+					<a class="post-title" href={`/writing/${post.id}/`}>
+						{post.data.title}{post.data.draft ? ' (Draft)' : ''}
+					</a>
+					<p class="meta">
+						<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+					</p>
+					<p>{post.data.description}</p>
+				</li>
+			))}
+		</ul>
+	)}
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+	title={`Contact | ${site.name}`}
+	description={`How to reach ${site.name}.`}
+>
+	<h1>Contact</h1>
+	<p class="lead">{site.availability}</p>
+
+	<div class="card">
+		<h2>Direct email</h2>
+		<p>
+			The fastest way to reach me is by email at
+			<a href={`mailto:${site.email}`}>{site.email}</a>.
+		</p>
+
+		<h2>Elsewhere</h2>
+		<ul>
+			{site.socialLinks.map((link) => (
+				<li>
+					<a href={link.href} rel="me noopener noreferrer">{link.label}</a>
+				</li>
+			))}
+		</ul>
+	</div>
+</BaseLayout>

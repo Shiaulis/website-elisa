@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+tone_instructions: >-
+  The website owner is not a developer. Use plain, friendly language and explain
+  any technical term the first time it appears. Focus on what changes on the
+  live website and any visual or broken-link risks.
+
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  high_level_summary_in_walkthrough: true
+  high_level_summary_instructions: >-
+    Write for a non-developer website owner. In 3-5 short bullets explain: what
+    changed on the website in everyday words, which pages are affected, and
+    whether anything needs manual follow-up after publishing.
+  review_status: true
+  collapse_walkthrough: false
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  auto_approvals:
+    enabled: false
+
+chat:
+  auto_reply: true

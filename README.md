@@ -1,0 +1,34 @@
+# Elisa's Personal Website
+
+A simple, fast personal website built with [Astro](https://astro.build/). No server maintenance or database is required.
+
+> For AI coding assistant instructions, see [AGENTS.md](AGENTS.md).
+
+## How updates work
+
+You don't need to know Git or coding to update this website:
+
+1. **Ask your assistant** what you want changed (for example: *"Update my bio"*, *"Add a new post about my recent project"*, or *"Change my email address"*).
+2. **Preview first.** Your assistant will build the site and show you a local preview link so you can check how it looks before anything goes live.
+3. **Approve to publish.** Only after you say *"looks good"* is the change published to the live website.
+
+## Where content lives
+
+* **Bio, highlights, email & social links:** [src/data/site.ts](src/data/site.ts)
+* **Blog / writing posts:** Markdown files in [src/content/writing/](src/content/writing/)
+* **Colors & typography:** [BRAND.md](BRAND.md) and [src/styles/global.css](src/styles/global.css)
+
+## Everyday commands
+
+Requires Node.js `>=24` (see `.node-version`).
+
+```bash
+npm ci            # install exact dependencies
+npm run dev       # start local preview server (shows drafts)
+npm test          # run type/Astro checks, unit tests, and production build
+npm run preview   # preview the built production site locally
+```
+
+## Deploy
+
+Pushing or merging to `main` runs `.github/workflows/deploy.yml`, which checks, builds, and syncs `dist/` to Hostinger over SSH. See [docs/hosting-setup.md](docs/hosting-setup.md) for initial secret setup.

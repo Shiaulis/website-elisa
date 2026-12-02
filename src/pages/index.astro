@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { formatDate } from '../utils/date';
+
+const showDrafts = import.meta.env.DEV;
+const posts = (await getCollection('writing', ({ data }) => showDrafts || !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<BaseLayout title={site.fullTitle} description={site.description}>
+	<section aria-labelledby="intro-heading">
+		<p class="eyebrow">{site.location}</p>
+		<h1 id="intro-heading">Hi, I'm {site.name}.</h1>
+		<p class="lead">{site.tagline}</p>
+		<p>{site.aboutIntro[0]}</p>
+		<div class="cta-row">
+			<a class="button-link" href="/contact/">Get in touch</a>
+			<a class="button-link secondary" href="/about/">More about me</a>
+		</div>
+	</section>
+
+	<section aria-labelledby="highlights-heading">
+		<h2 id="highlights-heading">Highlights</h2>
+		<div class="card-grid">
+			{site.highlights.map((item) => (
+				<article class="card">
+					{item.year && <p class="meta">{item.year}</p>}
+					<h3>{item.title}</h3>
+					<p>{item.summary}</p>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section aria-labelledby="recent-writing-heading">
+		<h2 id="recent-writing-heading">Recent writing</h2>
+		{posts.length === 0 ? (
+			<p class="meta">No posts published yet.</p>
+		) : (
+			<ul class="post-list">
+				{posts.map((post) => (
+					<li>
+						<a class="post-title" href={`/writing/${post.id}/`}>
+							{post.data.title}{post.data.draft ? ' (Draft)' : ''}
+						</a>
+						<p class="meta">
+							<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+						</p>
+						<p>{post.data.description}</p>
+					</li>
+				))}
+			</ul>
+		)}
+	</section>
+</BaseLayout>
