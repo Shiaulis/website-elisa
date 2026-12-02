@@ -25,10 +25,11 @@ Requires Node.js `>=24` (see `.node-version`).
 ```bash
 npm ci            # install exact dependencies
 npm run dev       # start local preview server (shows drafts)
-npm test          # run type/Astro checks, unit tests, and production build
+npm test          # unit tests
+npm run verify    # type/Astro checks, unit tests, and production build
 npm run preview   # preview the built production site locally
 ```
 
 ## Deploy
 
-Pushing or merging to `main` runs `.github/workflows/deploy.yml`, which checks, builds, and syncs `dist/` to Hostinger over SSH. See [docs/hosting-setup.md](docs/hosting-setup.md) for initial secret setup.
+Pushing to `main` runs `.github/workflows/ci.yml` (`npm run verify`) and never publishes. To go live, run `.github/workflows/deploy.yml` by hand (Actions > Deploy to Hostinger > Run workflow, branch `main`): it runs `npm run verify` and syncs `dist/` to Hostinger over SSH. See [docs/hosting-setup.md](docs/hosting-setup.md) for initial secret setup.

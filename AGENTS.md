@@ -9,16 +9,17 @@ Personal website for Elisa, built as a static [Astro](https://astro.build/) site
 
 ## Commands
 
-Node `>=24` (`.node-version`, CI uses Node 24). Use `npm` and keep `package-lock.json` in sync.
+Node 24 (`.node-version`, which CI and deploy read). Use `npm` and keep `package-lock.json` in sync.
 
 ```bash
 npm ci            # install exact dependencies
 npm run dev       # local dev server at http://localhost:4321 (includes draft posts)
-npm test          # single gate: astro check + unit tests + production build
+npm test          # unit tests (node:test)
+npm run verify    # single gate: astro check + unit tests + production build
 npm run preview   # serve the built dist/ locally
 ```
 
-`npm test` is the verification gate and must pass with 0 errors and 0 warnings before asking the owner to review or pushing to `main`.
+`npm run verify` is the verification gate and must pass with 0 errors and 0 warnings before asking the owner to review or pushing to `main`.
 
 ## Layout
 
@@ -43,9 +44,10 @@ npm run preview   # serve the built dist/ locally
 ## Git workflow
 
 - Shared rules for all telbin.dev repos live in [telbin-home](https://github.com/Shiaulis/telbin-home) (`AGENTS.md`); this file wins for work inside this repo.
-- Push straight to `main`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm test`, then push. Every push to `main` publishes the live site.
-- **Linear history, always.** No merge commits: update with `git pull --rebase`, never plain `git pull` or `git merge`. Never force-push `main`. Never create or push tags. A PR that still arrives (for example Dependabot) is merged with "Squash and merge" only.
-- **Mandatory preview gate before publishing:** Whenever a change affects the rendered site, run `npm test`, start `npm run preview`, give the owner the preview URL and the exact pages to check (or screenshots), and wait for their explicit OK before pushing. Always stop the `astro preview` process afterwards.
+- Push straight to `main`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm run verify`, then push. A push does not publish: it runs `.github/workflows/ci.yml` only.
+- **Deploys are manual** (owner decision, 2 December 2026). The site goes live only when Andrius runs `.github/workflows/deploy.yml` (GitHub > Actions > Deploy to Hostinger > Run workflow, branch `main`): `npm run verify`, then `rsync --delete` of `dist/` to Hostinger. Agents never start a deploy unless asked. Same pattern as the other telbin.dev websites (telbin-home `docs/web-stack.md`).
+- **Linear history, always.** No merge commits: update with `git pull --rebase`, never plain `git pull` or `git merge`. Never force-push `main`. Never create or push tags. A PR that still arrives (Dependabot, monthly) is merged with "Squash and merge" only.
+- **Mandatory preview gate before publishing:** Whenever a change affects the rendered site, run `npm run verify`, start `npm run preview`, give the owner the preview URL and the exact pages to check (or screenshots), and wait for their explicit OK before pushing. Always stop the `astro preview` process afterwards.
 - Keep GitHub Actions pinned to full commit SHAs with a `# vX.Y.Z` version comment.
 
 ## Safety

@@ -29,4 +29,4 @@ In GitHub **Settings → Secrets and variables → Actions**, add:
 
 ## 3. Publishing
 
-Changes are pushed directly to `main` (no pull requests). Do not require pull requests in branch protection. The deploy workflow runs `npm test` before uploading, so a failing check stops publishing.
+Changes are pushed directly to `main` (no pull requests). Do not require pull requests in branch protection. A push only runs CI. To publish, run **Actions > Deploy to Hostinger > Run workflow** (branch `main`). The deploy workflow runs `npm run verify` before uploading, so a failing check stops publishing.

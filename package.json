@@ -9,10 +9,10 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "test:unit": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "npm run check && npm run test:unit && npm run build",
+    "verify": "npm run check && npm test && npm run build",
     "astro": "astro"
   },
   "dependencies": {
