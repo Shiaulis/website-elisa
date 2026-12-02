@@ -42,7 +42,9 @@ npm run preview   # serve the built dist/ locally
 
 ## Git workflow
 
-- This repo does not use pull requests. Commit and push directly to `main`; never force-push. Every push to `main` publishes the live site.
+- Shared rules for all telbin.dev repos live in [telbin-home](https://github.com/Shiaulis/telbin-home) (`AGENTS.md`); this file wins for work inside this repo.
+- Push straight to `main`, no PRs (owner decision, 2 December 2026): `git pull --rebase`, run `npm test`, then push. Every push to `main` publishes the live site.
+- **Linear history, always.** No merge commits: update with `git pull --rebase`, never plain `git pull` or `git merge`. Never force-push `main`. Never create or push tags. A PR that still arrives (for example Dependabot) is merged with "Squash and merge" only.
 - **Mandatory preview gate before publishing:** Whenever a change affects the rendered site, run `npm test`, start `npm run preview`, give the owner the preview URL and the exact pages to check (or screenshots), and wait for their explicit OK before pushing. Always stop the `astro preview` process afterwards.
 - Keep GitHub Actions pinned to full commit SHAs with a `# vX.Y.Z` version comment.
 
