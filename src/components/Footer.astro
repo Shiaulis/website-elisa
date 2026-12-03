@@ -9,6 +9,8 @@ const year = new Date().getUTCFullYear();
 		<div class="footer-inner">
 			<span>&copy; {year} {site.name}</span>
 			<ul class="footer-links">
+				<li><a href="/about/">About</a></li>
+				<li><a href="/contact/">Contact</a></li>
 				<li><a href={`mailto:${site.email}`}>Email</a></li>
 				{site.socialLinks.map((link) => (
 					<li><a href={link.href} rel="me noopener noreferrer">{link.label}</a></li>

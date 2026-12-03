@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Content signals: search and AI answers may use this site; AI model training may not.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://liisu.telbin.dev/sitemap-index.xml

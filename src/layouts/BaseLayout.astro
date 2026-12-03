@@ -33,6 +33,12 @@ const person = {
 	name: site.name,
 	url: homeURL,
 	description: site.description,
+	jobTitle: 'Development & Communications Specialist',
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Naiskodukaitse (Women’s Voluntary Defence Organization)',
+		url: 'https://naiskodukaitse.ee/',
+	},
 	sameAs: site.socialLinks.map((link) => link.href),
 };
 
@@ -54,9 +60,25 @@ if (type === 'article') {
 	structuredData = {
 		'@context': 'https://schema.org',
 		'@graph': [
-			{ '@type': 'WebSite', name: site.name, url: homeURL, publisher: { '@id': person['@id'] } },
+			{
+				'@type': 'WebSite',
+				name: site.name,
+				url: homeURL,
+				inLanguage: 'en',
+				description: site.description,
+				publisher: { '@id': person['@id'] },
+			},
 			person,
 		],
+	};
+} else if (pathname === '/about/') {
+	structuredData = {
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		url: canonicalURL.href,
+		name: title,
+		isPartOf: { '@type': 'WebSite', name: site.name, url: homeURL },
+		mainEntity: person,
 	};
 }
 

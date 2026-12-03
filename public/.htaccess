@@ -16,6 +16,11 @@ ErrorDocument 404 /404.html
   # Part 1 of 2: Astro injects per-page <meta> CSP hashes for scripts/styles.
   Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 
+  # Point agents and crawlers to the sitemap and the plain-text site summary.
+  <If "%{REQUEST_URI} == '/'">
+    Header always set Link "</sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </If>
+
   <FilesMatch "\.(html|xml)$">
     Header always set Cache-Control "no-cache"
   </FilesMatch>
