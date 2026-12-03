@@ -1,6 +1,19 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { existsSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
+import { frontMatterDay, lastCommitDay } from './sitemap-lastmod.mjs';
+
+// <lastmod> of a sitemap URL: the publication's own date, or the last Git commit that touched the
+// page's source or the content it lists, never the build time.
+/** @param {string} pathname */
+function lastModified(pathname) {
+	const slug = /^\/publications\/([^/]+)\/$/.exec(pathname)?.[1];
+	if (slug && existsSync(`src/content/publications/${slug}.md`)) return frontMatterDay(`src/content/publications/${slug}.md`);
+	if (pathname.startsWith('/publications/')) return lastCommitDay('src/pages/publications', 'src/content/publications', 'src/data');
+	const page = pathname === '/' ? 'index' : pathname.replaceAll('/', '');
+	return lastCommitDay(`src/pages/${page}.astro`, 'src/data/site.ts');
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -44,6 +57,10 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
+			serialize(item) {
+				const lastmod = lastModified(new URL(item.url).pathname);
+				return lastmod ? { ...item, lastmod } : item;
+			},
 			filter: (page) => !/^\/404\/?$/.test(new URL(page).pathname),
 		}),
 	],

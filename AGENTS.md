@@ -23,6 +23,7 @@ npm run preview   # serve the built dist/ locally
 
 ## Layout
 
+- `sitemap-lastmod.mjs`: deterministic sitemap `<lastmod>` dates (front matter or Git commit day); CI and deploy check out full history for it.
 - `astro.config.mjs`: site URL, self-hosted fonts (Astro Fonts API), `<meta>` CSP, sitemap.
 - `src/data/site.ts`: owner profile, bio paragraphs, highlights, email, and social links.
 - `src/content/writing/*.md`: blog/writing posts (schema in `src/content.config.ts`).
