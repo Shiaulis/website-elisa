@@ -53,6 +53,6 @@ npm run preview   # serve the built dist/ locally
 ## Safety
 
 - Never commit secrets, `.env` files, personal phone numbers/private addresses not meant to be public, or raw server details.
-- Never run deploy/release commands or push to `main` without explicit approval.
+- Push straight to `main` after `git pull --rebase`; never force push. Deploy only via the manual Deploy workflow, and never start a deploy unless asked.
 - Never mention or expose hosting credentials.
 - **AI visibility:** New or changed pages must follow the AI visibility checklist in telbin-home docs/web-stack.md.
